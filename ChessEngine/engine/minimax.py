@@ -1,11 +1,10 @@
 import chess
 
-
 class Minimax:
 
     def __init__(self, evaluator):
         self.evaluator = evaluator
-
+        self.nodes = 0
     def _evaluate_position(self, board):
         # Evaluate a position from the perspective of the player whose turn it is.
 
@@ -21,7 +20,7 @@ class Minimax:
 
     def negamax(self, board, depth):
         # Return the best achievable score for the current player using NegaMax.
-
+        self.nodes += 1
         # Base case: maximum search depth reached or the game has ended.
         if depth == 0 or board.is_game_over(): return self._evaluate_position(board)
         best_score = float("-inf")
@@ -35,27 +34,6 @@ class Minimax:
             best_score = max(best_score, score)
 
         return best_score
-
-    def search(self, board, depth):
-        # Find the best move for the current player.
-
-        if depth < 1: raise ValueError("Search depth must be at least 1.")
-        if board.is_game_over(): return None, self._evaluate_position(board)
-
-        best_move = None
-        best_score = float("-inf")
-
-        for move in board.legal_moves:
-            board.push(move)
-
-            try: score = -self.negamax(board, depth - 1)
-            finally: board.pop()
-
-            if score > best_score:
-                best_score = score
-                best_move = move
-
-        return best_move, best_score
 
     def get_best_move(self, board, depth):
         # Return only the best move.
