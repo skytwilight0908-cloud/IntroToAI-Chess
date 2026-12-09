@@ -1,0 +1,6 @@
+{
+    "python.envFile": "${workspaceFolder}/ChessEngine/.env",
+    "terminal.integrated.env.windows": {
+        "PYTHONPATH": "${workspaceFolder}\\ChessEngine"
+    }
+}
