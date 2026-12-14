@@ -1,15 +1,28 @@
+import chess
+
 class AlphaBeta:
     def __init__(self, evaluator):
         self.evaluator = evaluator
         self.nodes = 0
         self.cutoffs = 0
-
+    
+    def _evaluate_position(self, board):
+        if board.is_checkmate():
+            score = self.evaluator.evaluate(board)
+        elif board.is_game_over():
+            return 0
+        else:
+            score = self.evaluator.evaluate(board)
+        if board.turn == chess.WHITE:
+            return score
+        return -score
+    
     def negamax(self, board, depth, alpha, beta):
 
         self.nodes += 1
 
         if depth == 0 or board.is_game_over():
-            return self.evaluator.evaluate(board)
+            return self._evaluate_position(board)
 
         best = float("-inf")
 
@@ -17,9 +30,9 @@ class AlphaBeta:
 
             board.push(move)
 
-            score = -self.negamax(board,depth - 1,-beta,-alpha)
+            try: score = -self.negamax(board,depth - 1,-beta,-alpha)
 
-            board.pop()
+            finally: board.pop()
             best = max(best, score)
             alpha = max(alpha, score)
             if alpha >= beta:
