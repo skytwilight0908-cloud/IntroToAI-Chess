@@ -9,11 +9,13 @@ class Minimax:
         # Evaluate a position from the perspective of the player whose turn it is.
 
         # Checkmate: use the evaluator's mate score.
-        if board.is_checkmate(): score = self.evaluator.evaluate(board)
+        if board.is_checkmate(): 
+            score = self.evaluator.evaluate(board)
         # Any other completed game is treated as a draw.
-        elif board.is_game_over(): return 0
-        else: score = self.evaluator.evaluate(board)
-
+        elif board.is_game_over(): 
+            return 0
+        else: 
+            score = self.evaluator.evaluate(board)
         # Convert White-relative score to side-to-move score.
         if board.turn == chess.WHITE: return score
         return -score
@@ -34,7 +36,25 @@ class Minimax:
             best_score = max(best_score, score)
 
         return best_score
+    def search(self, board, depth):
 
+        best_move = None
+        best_score = float("-inf")
+
+        for move in board.legal_moves:
+
+            board.push(move)
+
+            try:
+                score = -self.negamax(board, depth - 1)
+            finally:
+                board.pop()
+
+            if score > best_score:
+                best_score = score
+                best_move = move
+
+        return best_move
     def get_best_move(self, board, depth):
         # Return only the best move.
         best_move, _ = self.search(board, depth)
